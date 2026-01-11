@@ -1,0 +1,27 @@
+workflows:
+  android-workflow:
+    name: Android Calculator App
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    environment:
+      flutter: stable
+    scripts:
+      - name: Get Flutter dependencies
+        script: |
+          flutter pub get
+      - name: Build Android APK
+        script: |
+          flutter build apk --release
+      - name: Build Android App Bundle
+        script: |
+          flutter build appbundle --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+      - build/app/outputs/bundle/release/*.aab
+    publishing:
+      scripts:
+        - name: Upload to Codemagic
+          script: |
+            echo "Build artifacts uploaded successfully!"
+            echo "Download the APK from the build artifacts to install on your device."
+
