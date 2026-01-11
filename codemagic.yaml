@@ -10,14 +10,18 @@ workflows:
       - name: Get Flutter dependencies
         script: |
           flutter pub get
-      - name: Build Android APK
+      - name: Build Android APK (Universal)
         script: |
-          flutter build apk --release
+          flutter build apk --release --split-per-abi=false
+      - name: Verify APK
+        script: |
+          ls -lh build/app/outputs/flutter-apk/*.apk
+          file build/app/outputs/flutter-apk/app-release.apk
       - name: Build Android App Bundle
         script: |
           flutter build appbundle --release
     artifacts:
-      - build/app/outputs/flutter-apk/*.apk
+      - build/app/outputs/flutter-apk/app-release.apk
       - build/app/outputs/bundle/release/*.aab
     publishing:
       scripts:
