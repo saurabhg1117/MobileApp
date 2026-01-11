@@ -12,7 +12,7 @@ workflows:
           flutter pub get
       - name: Build Android APK (Universal)
         script: |
-          flutter build apk --release --split-per-abi=false
+          flutter build apk --release
       - name: Verify APK
         script: |
           ls -lh build/app/outputs/flutter-apk/*.apk
@@ -21,7 +21,7 @@ workflows:
         script: |
           flutter build appbundle --release
     artifacts:
-      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/flutter-apk/*.apk
       - build/app/outputs/bundle/release/*.aab
     publishing:
       scripts:
